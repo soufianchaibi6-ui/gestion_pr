@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import './admin.css';
 
 export default function Login(){       
     let [error,seterror]=useState()   
