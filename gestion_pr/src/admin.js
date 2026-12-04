@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import './admin.css';
+import { useNavigate } from 'react-router-dom';
 
-export default function Login(){       
+export default function Login(){  
+    const navigate = useNavigate();     
     let [error,seterror]=useState()   
     let [email,setemail]=useState()
     let [password,setpassword]=useState()
@@ -19,7 +21,9 @@ export default function Login(){
             })
         })
         .then((res)=>res.json())
-        .then((data)=>{alert(data.message)})
+        .then((data)=>{alert(data.message)},
+        navigate('/pcs')
+    )
         .catch((error)=>alert(error))
 
     }

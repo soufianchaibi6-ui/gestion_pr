@@ -24,7 +24,7 @@ class PcsController extends Controller
 
         $Pc=Pcs::create($validated);
         return response()->json([
-            'Message'=>'PC ajouté avec succès',
+            'message'=>'PC ajouté avec succès',
             'data'=>$Pc,
             ],201);
         
