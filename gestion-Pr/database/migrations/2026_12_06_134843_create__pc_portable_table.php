@@ -11,12 +11,16 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('admins', function (Blueprint $table) {
+        Schema::create('_pc_portable', function (Blueprint $table) {
             $table->id();
-            $table->string("nom");
-            $table->string("prenom");
-            $table->string("email")->unique();
-            $table->string("password");
+            $table->string('NOM');
+            $table->string('CPU');
+            $table->string("GPU");
+            $table->string("RAM");
+            $table->string("Stockage");
+            $table->string("Ecran");
+            $table->string("Batrie");
+            $table->string("Price");
             $table->timestamps();
         });
     }
@@ -26,6 +30,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('admins');
+        Schema::dropIfExists('_pc_portable');
     }
 };

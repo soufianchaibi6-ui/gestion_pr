@@ -21,20 +21,30 @@ export default function Login(){
             })
         })
         .then((res)=>res.json())
-        .then((data)=>{alert(data.message)},
-        navigate('/pcs')
+        .then((data)=>{console.log(data.message)},
+        navigate('/EspaceAdmin')
     )
-        .catch((error)=>alert(error))
+        .catch((error)=>console.log(error))
 
     }
 
 
   
 
-    return <form>
-        email<input type="email" value={email} onChange={(e)=>setemail(e.target.value)}/><br/>
-        mot de pass<input type="password" value={password} onChange={(e)=>setpassword(e.target.value)}/><br/>
-        <button type="button" onClick={Login}>connection</button>
+return (
+  <div className="login-page">
+    <form className="login-form">
+      <h2>Connexion</h2>
+
+      <label>Email</label>
+      <input type="email" value={email} onChange={(e) => setemail(e.target.value)} />
+
+      <label>Mot de passe</label>
+      <input type="password" value={password} onChange={(e) => setpassword(e.target.value)} />
+
+      <button type="button" onClick={Login}>Connexion</button>
     </form>
+  </div>
+);
     
 } 
