@@ -32,7 +32,7 @@ export default function EspaceAdmin() {
                         <span>▦</span> Dashboard
                     </button>
 
-                    <button onClick={() => navigate("/pcs")}>
+                    <button onClick={() => navigate("/AjouterArticle")}>
                         <span>＋</span> Ajouter PC
                     </button>
 
@@ -80,7 +80,7 @@ export default function EspaceAdmin() {
                         <div className="card-icon green">＋</div>
                         <h3>Ajouter PC</h3>
                         <p>Ajouter un nouvel ordinateur au stock.</p>
-                        <button onClick={() => navigate("/pcs")}>
+                        <button onClick={() => navigate("/PcPortable")}>
                             Ajouter maintenant →
                         </button>
                     </div>

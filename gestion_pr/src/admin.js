@@ -21,9 +21,18 @@ export default function Login(){
             })
         })
         .then((res)=>res.json())
-        .then((data)=>{console.log(data.message)},
-        navigate('/EspaceAdmin')
-    )
+        .then((data) => {
+
+        console.log(data.message);
+
+        if (data.admin) {
+            navigate('/EspaceAdmin');
+        }
+        else {
+            seterror(data.message || "Email ou mot de passe incorrect");
+        }
+
+        })
         .catch((error)=>console.log(error))
 
     }

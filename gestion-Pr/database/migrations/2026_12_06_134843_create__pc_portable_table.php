@@ -19,7 +19,7 @@ return new class extends Migration
             $table->string("RAM");
             $table->string("Stockage");
             $table->string("Ecran");
-            $table->string("Batrie");
+            $table->string("Battrie");
             $table->string("Price");
             $table->timestamps();
         });

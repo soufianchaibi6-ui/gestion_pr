@@ -22,7 +22,7 @@ class AdminController extends Controller
         } 
         return response()->json([
                 'message'=>'connection reussi',
-                'Admin'=>$admin
+                'admin'=>$admin
         ]);
     }
 

@@ -311,3 +311,99 @@ body {
         grid-template-columns: 1fr;
     }
 }
+
+
+
+/* FORMULAIRE PC PORTABLE */
+
+.portable-form {
+    background: white;
+    padding: 30px;
+    margin-top: 25px;
+    border-radius: 12px;
+    border: 1px solid #edf0ee;
+}
+
+.portable-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.portable-form .input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.portable-form .input-group label {
+    color: #263c32;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.portable-form .input-group input {
+    width: 100%;
+    height: 48px;
+    padding: 0 14px;
+    border: 1px solid #e1e8e3;
+    border-radius: 7px;
+    outline: none;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.portable-form .input-group input:focus {
+    border-color: #168356;
+    box-shadow: 0 0 0 3px #16835615;
+}
+
+.portable-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.portable-submit,
+.portable-back {
+    padding: 14px 22px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.portable-submit {
+    background: #145c45;
+    color: white;
+    flex: 1;
+}
+
+.portable-submit:hover {
+    background: #197451;
+}
+
+.portable-back {
+    background: #edf2ef;
+    color: #145c45;
+}
+
+.portable-back:hover {
+    background: #dce9e1;
+}
+
+@media (max-width: 700px) {
+    .portable-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .portable-actions {
+        flex-direction: column;
+    }
+
+    .portable-form {
+        padding: 18px;
+    }
+}
