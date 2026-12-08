@@ -2,7 +2,8 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./EspaceAdmin.css";
-import "./Pcs.css";
+import "./PcPortable.css";
+
 
 export default function Pcportable() {
 

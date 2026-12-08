@@ -1,7 +1,6 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import Login from "./admin";
 import Ajouter from "./Pc";
-import "./Pcs.css";
 import EspaceAdmin from './espaceadmin';
 import Pcportable from './PcPortable';
 import Ajouter_article from './ajouterArticle';
