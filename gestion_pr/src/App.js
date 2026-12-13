@@ -4,6 +4,9 @@ import Ajouter from "./Pc";
 import EspaceAdmin from './espaceadmin';
 import Pcportable from './PcPortable';
 import Ajouter_article from './ajouterArticle';
+import AjouterSouris from './souris';
+import AjouterClavier from './clavier';
+import AjouterEcran from './ecran';
 
 
 export default function Rout(){
@@ -16,7 +19,9 @@ export default function Rout(){
       <Route path='/PcPortable' element={<Pcportable/>}></Route>
       <Route path='/EspaceAdmin' element={<EspaceAdmin/>}></Route>
       <Route path='/AjouterArticle' element={<Ajouter_article/>}></Route>
-     
+      <Route path='/Ajoutersouris' element={<AjouterSouris/>}></Route>
+      <Route path='/AjouterClavier' element={<AjouterClavier/>}></Route>
+      <Route path='/AjouterEcran' element={<AjouterEcran/>}></Route>
       <Route path='*' element={<Navigate to='/Login' replace/>}></Route>
     </Routes>
     </BrowserRouter>

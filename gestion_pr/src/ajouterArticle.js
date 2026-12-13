@@ -93,7 +93,7 @@ export default function Ajouter_article() {
                         <div className="card-icon red">🖱️</div>
                         <h3>Souris</h3>
                         <p>Ajouter une nouvelle souris.</p>
-                        <button>
+                        <button onClick={()=>navigate("/Ajoutersouris")}>
                             Ajouter Souris →
                         </button>
                     </div>
@@ -102,7 +102,7 @@ export default function Ajouter_article() {
                         <div className="card-icon green">⌨️</div>
                         <h3>Clavier</h3>
                         <p>Ajouter un nouveau clavier.</p>
-                        <button>
+                        <button onClick={()=>navigate("/AjouterClavier")}>
                             Ajouter Clavier →
                         </button>
                     </div>
@@ -111,7 +111,7 @@ export default function Ajouter_article() {
                         <div className="card-icon blue">🖥️</div>
                         <h3>Écran</h3>
                         <p>Ajouter un nouvel écran.</p>
-                        <button>
+                        <button onClick={()=>navigate('/AjouterEcran')}>
                             Ajouter Écran →
                         </button>
                     </div>
