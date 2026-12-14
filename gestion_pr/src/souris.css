@@ -169,9 +169,10 @@
 /* BUTTON */
 
 .souris-submit-btn {
-    width: 100%;
+    width: 80%;
     height: 50px;
     margin-top: 30px;
+    margin-right: 20px;
     border: none;
     border-radius: 7px;
     background: #145c45;

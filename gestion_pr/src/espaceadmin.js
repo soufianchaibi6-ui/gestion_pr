@@ -66,9 +66,7 @@ export default function EspaceAdmin() {
                         <p>Bienvenue dans votre espace de gestion.</p>
                     </div>
 
-                    <div className="admin-status">
-                        <span></span> Admin connecté
-                    </div>
+                    
                 </header>
 
                 <section className="admin-welcome">

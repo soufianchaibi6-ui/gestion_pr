@@ -1,6 +1,7 @@
 
 import { useState } from "react";
 import "./souris.css";
+import "./PcPortable.css";
 import { useNavigate } from "react-router-dom";
 
 export default function AjouterEcran() {
@@ -140,11 +141,16 @@ export default function AjouterEcran() {
                         <button type="submit" className="souris-submit-btn">
                             Ajouter le Ecran →
                         </button>
+                        <button type="button"
+                                className="portable-back"
+                                onClick={() => navigate("/AjouterArticle")}>
+                                ← Retour
+                        </button>
 
                     </form>
 
                 </div>
-
+    
             </div>
 
         </div>

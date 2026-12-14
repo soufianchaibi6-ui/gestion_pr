@@ -140,6 +140,11 @@ export default function AjouterClavier() {
                         <button type="submit" className="souris-submit-btn">
                             Ajouter le clavier →
                         </button>
+                        <button type="button"
+                                className="portable-back"
+                                onClick={() => navigate("/AjouterArticle")}>
+                                ← Retour
+                        </button>
 
                     </form>
 

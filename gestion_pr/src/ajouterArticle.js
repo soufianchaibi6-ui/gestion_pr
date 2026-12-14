@@ -56,9 +56,7 @@ export default function Ajouter_article() {
                         <p>Choisissez le type de matériel à ajouter.</p>
                     </div>
 
-                    <div className="admin-status">
-                        <span></span> Admin connecté
-                    </div>
+                    
                 </div>
 
                 <div className="admin-welcome">

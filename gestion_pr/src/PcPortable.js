@@ -76,7 +76,7 @@ export default function Pcportable() {
                         <span>⌂</span> Dashboard
                     </button>
 
-                    <button onClick={() => navigate("/Ajouter_article")}>
+                    <button onClick={() => navigate("/AjouterArticle")}>
                         <span>＋</span> Articles
                     </button>
 
@@ -100,9 +100,7 @@ export default function Pcportable() {
                         <p>Remplissez les informations du PC portable.</p>
                     </div>
 
-                    <div className="admin-status">
-                        <span></span> Admin connecté
-                    </div>
+                    
                 </div>
 
                 <div className="admin-welcome">
@@ -185,7 +183,7 @@ export default function Pcportable() {
 
                             <button type="button"
                                 className="portable-back"
-                                onClick={() => navigate("/Ajouter_article")}>
+                                onClick={() => navigate("/AjouterArticle")}>
                                 ← Retour
                             </button>
 

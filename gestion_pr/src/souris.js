@@ -159,6 +159,11 @@ export default function AjouterSouris() {
                         <button type="submit" className="souris-submit-btn">
                             Ajouter la souris →
                         </button>
+                        <button type="button"
+                                className="portable-back"
+                                onClick={() => navigate("/AjouterArticle")}>
+                                ← Retour
+                        </button>
 
                     </form>
 

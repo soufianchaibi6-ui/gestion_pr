@@ -73,7 +73,7 @@ export default function Ajouter() {
                     <span>⌂</span> Dashboard
                 </button>
 
-                <button onClick={() => navigate("/Ajouter_article")}>
+                <button onClick={() => navigate("/AjouterArticle")}>
                     <span>＋</span> Articles
                 </button>
 
@@ -97,9 +97,7 @@ export default function Ajouter() {
                     <p>Remplissez les informations du PC fixe.</p>
                 </div>
 
-                <div className="admin-status">
-                    <span></span> Admin connecté
-                </div>
+                
             </div>
 
             <div className="admin-welcome">
@@ -183,7 +181,7 @@ export default function Ajouter() {
 
                         <button type="button"
                             className="portable-back"
-                            onClick={() => navigate("/EspaceAdmin")}>
+                            onClick={() => navigate("/AjouterArticle")}>
                             ← Retour
                         </button>
 
