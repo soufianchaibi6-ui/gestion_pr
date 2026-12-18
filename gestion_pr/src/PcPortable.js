@@ -9,32 +9,40 @@ export default function Pcportable() {
 
     const navigate = useNavigate();
 
-    const [NOM, setnom] = useState("");
-    const [CPU, setcpu] = useState("");
-    const [GPU, setgpu] = useState("");
-    const [RAM, setram] = useState("");
-    const [Stockage, setstockage] = useState("");
-    const [Ecran, setEcran] = useState("");
-    const [Battrie, setBattrie] = useState("");
-    const [Price, setPrice] = useState("");
+    let [NOM, setnom] = useState("");
+    let [CPU, setcpu] = useState("");
+    let [GPU, setgpu] = useState("");
+    let [RAM, setram] = useState("");
+    let [Stockage, setstockage] = useState("");
+    let [Ecran, setEcran] = useState("");
+    let [Battrie, setBattrie] = useState("");
+    let [Price, setPrice] = useState("");
+    let [status,setstatus]=useState("")
+    let [type,settype]=useState("")
+    let [photo,setphoto]=useState(null)
 
     const ajou = (e) => {
         e.preventDefault();
+        const pcPortable=new FormData() ;
+        pcPortable.append("NOM",NOM)
+        pcPortable.append("CPU",CPU)
+        pcPortable.append("GPU",GPU)
+        pcPortable.append("RAM",RAM)
+        pcPortable.append("Stockage",Stockage)
+        pcPortable.append("Ecran",Ecran)
+        pcPortable.append("Battrie",Battrie)
+        pcPortable.append("Price",Price)
+        pcPortable.append("status",status)
+        pcPortable.append("type",type)
+        pcPortable.append("photo",photo)
 
         fetch("http://127.0.0.1:8000/api/PcPortable", {
             method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-                "Accept": "application/json"
-            },
-            body: JSON.stringify({
-                NOM, CPU, GPU, RAM,
-                Stockage, Ecran, Battrie, Price
-            })
+            body:pcPortable
         })
         .then(res => res.json())
         .then(data => {
-            alert(data.message);
+            console.log(data.message);
 
             if (data.data) {
                 setnom("");
@@ -172,6 +180,27 @@ export default function Pcportable() {
                                     onChange={e => setPrice(e.target.value)}
                                     placeholder="8500" required />
                             </div>
+                            <div className="input-group">
+                                <label>Status </label>
+                                <input type="text" value={status}
+                                    onChange={e => setstatus(e.target.value)}
+                                    placeholder="status" required />
+                            </div>
+                            <div className="input-group">
+                                <label>Type</label>
+                                <input type="text" value={type}
+                                    onChange={e => settype(e.target.value)}
+                                    placeholder="type" required />
+                            </div>
+                            <div className="input-group">
+                                <label>Photo</label>
+                                <input type="file" 
+                                    onChange={e => setphoto(e.target.files[0])}
+                                    placeholder="choisir une photo" required />
+                            </div>
+
+
+
 
                         </div>
 

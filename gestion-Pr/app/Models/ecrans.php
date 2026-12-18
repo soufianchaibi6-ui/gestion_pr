@@ -11,5 +11,8 @@ class ecrans extends Model
         "nom",
         "description",
         "price",
+        'photo',
+        'status',
+        'type',
     ];
 }

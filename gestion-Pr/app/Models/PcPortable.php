@@ -16,5 +16,8 @@ class PcPortable extends Model
         "Ecran",
         "Battrie",
         "Price",
+        'photo',
+        'status',
+        'type',
     ];
 }

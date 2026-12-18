@@ -17,8 +17,13 @@ class PcPortableController extends Controller
         "Ecran"=>'required',
         "Battrie"=>'required',
         "Price"=>'required',
+        'photo'=>'required|image|max:2048|mimes:jpg,jpeg,png,webp',
+        'status'=>'required',
+        'type'=>'required',
 
         ]);
+        $photo=$request->file('photo')->store('image','public');
+        $validated['photo']=$photo;
         $PcPortable=PcPortable::create($validation);
         return response()->json([
             'message'=>'Pc ajouter avec succes ',

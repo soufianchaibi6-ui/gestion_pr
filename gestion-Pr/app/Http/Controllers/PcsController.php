@@ -19,9 +19,14 @@ class PcsController extends Controller
             'Carte_mere'=>'required',
             'PSU'=>'required',
             'Price'=>'required',
+            'photo'=>'required|image|max:2048|mimes:jpg,jpeg,png,webp',
+            'status'=>'required',
+            'type'=>'required',
             
         ]);
 
+        $photo=$request->file('photo')->store('image','public');
+        $validated['photo']=$photo;
         $Pc=Pcs::create($validated);
         return response()->json([
             'message'=>'PC ajouté avec succès',

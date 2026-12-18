@@ -16,5 +16,8 @@ class Pcs extends Model
         "Carte_mere",
         "PSU",
         "Price",
+        'photo',
+        'status',
+        'type',
     ];
 }

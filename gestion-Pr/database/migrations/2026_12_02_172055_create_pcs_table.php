@@ -21,6 +21,9 @@ return new class extends Migration
             $table->string("Carte_mere");
             $table->string("PSU");
             $table->string("Price");
+            $table->string("photo");
+            $table->string('status');
+            $table->string('type');
             $table->timestamps();
         });
     }

@@ -9,21 +9,24 @@ export default function AjouterEcran() {
     let [nom, setnom] = useState("");
     let [description, setdescription] = useState("");
     let [price, setprice] = useState("");
+    let[status,setstatus]=useState("")
+    let[type,settype]=useState("")
+    let[photo,setphoto]=useState(null)
+
 
     let AjouteEcran = (e) => {
         e.preventDefault();
+        const ecranData= new FormData();
+        ecranData.append('nom',nom)
+        ecranData.append('description',description)
+        ecranData.append('price',price)
+        ecranData.append('status',status)
+        ecranData.append('type',type)
+        ecranData.append('photo',photo)
 
         fetch("http://127.0.0.1:8000/api/ecran", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-                "Accept": "application/json"
-            },
-            body: JSON.stringify({
-                nom,
-                description,
-                price
-            })
+            method: "POST",          
+            body: ecranData
         })
         .then((res) => res.json())
         .then((data) => {
@@ -33,6 +36,9 @@ export default function AjouterEcran() {
                 setnom("");
                 setdescription("");
                 setprice("");
+                setphoto("null")
+                setstatus("")
+                settype("")
             }
         })
         .catch((error) => console.log(error));
@@ -132,6 +138,35 @@ export default function AjouterEcran() {
                                     placeholder="Description du clavier..."
                                     value={description}
                                     onChange={(e) => setdescription(e.target.value)}
+                                    required
+                                />
+                            </div>
+                            <div className="souris-input-group souris-full">
+                                <label>Status</label>
+                                <input 
+                                    type="text"
+                                    placeholder="saisire status"
+                                    value={status}
+                                    onChange={(e)=>setstatus(e.target.value)}
+                                    required
+                                />
+                            </div>
+                            <div className="souris-input-group souris-full">
+                                <label>Type</label>
+                                <input 
+                                    type="text"
+                                    placeholder="saisire type"
+                                    value={type}
+                                    onChange={(e)=>settype(e.target.value)}
+                                    required
+                                />
+                            </div>
+                            <div className="souris-input-group souris-full">
+                                <label>Photo</label>
+                                <input 
+                                    type="file"
+                                    placeholder="saisire photo"
+                                    onChange={(e)=>setphoto(e.target.files[0])}
                                     required
                                 />
                             </div>

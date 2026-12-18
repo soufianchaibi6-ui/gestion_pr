@@ -8,21 +8,24 @@ export default function AjouterClavier() {
     let [nom, setnom] = useState("");
     let [description, setdescription] = useState("");
     let [price, setprice] = useState("");
+    let [status,setstatus]=useState('');
+    let [type,settype]=useState('')
+    let[photo,setphoto]=useState(null)
+    
 
     let Ajouterclavier = (e) => {
         e.preventDefault();
+        const clavierData = new FormData();
+        clavierData.append("nom",nom)
+        clavierData.append("description",description)
+        clavierData.append('price',price)
+        clavierData.append("status",status)
+        clavierData.append("type",type)
+        clavierData.append("photo",photo)
 
         fetch("http://127.0.0.1:8000/api/clavier", {
             method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-                "Accept": "application/json"
-            },
-            body: JSON.stringify({
-                nom,
-                description,
-                price
-            })
+            body:clavierData
         })
         .then((res) => res.json())
         .then((data) => {
@@ -32,6 +35,9 @@ export default function AjouterClavier() {
                 setnom("");
                 setdescription("");
                 setprice("");
+                setphoto(null)
+                setstatus("")
+                settype("")
             }
         })
         .catch((error) => console.log(error));
@@ -134,6 +140,36 @@ export default function AjouterClavier() {
                                     required
                                 />
                             </div>
+                            <div className="souris-input-group souris-full">
+                                <label>status</label>
+                                <input 
+                                    type="text"
+                                    value={status}
+                                    onChange={(e)=>setstatus(e.target.value)}
+                                    required
+                                />
+                            </div>
+                            <div className="souris-input-group souris-full">
+                                <label>Type</label>
+                                <input 
+                                    type="text"
+                                    value={type}
+                                    onChange={(e)=>settype(e.target.value)}
+                                    required
+                                />
+
+                            </div>
+                            <div className="souris-input-group souris-full">
+                                <label>photo</label>
+                                <input 
+                                    type="file"
+                                    
+                                    onChange={(e)=>setphoto(e.target.files[0])}
+                                    required                              
+                                />
+
+                            </div>
+
 
                         </div>
 

@@ -21,6 +21,9 @@ return new class extends Migration
             $table->string("Ecran");
             $table->string("Battrie");
             $table->string("Price");
+            $table->string("photo");
+            $table->string('status');
+            $table->string('type');
             $table->timestamps();
         });
     }

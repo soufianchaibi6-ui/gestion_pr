@@ -15,24 +15,34 @@ export default function Ajouter() {
     let [Carte_mere, setCarte_mere] = useState("");
     let [PSU, setpsu] = useState("");
     let [Price, setprice] = useState("");
+    let [status,setstatus]=useState("")
+    let [type,settype]=useState("")
+    let [photo,setphoto]=useState(null)
+
 
     const ajou = (e) => {
         e.preventDefault();
+        const pcData=new FormData();
+        pcData.append("NOM",NOM)
+        pcData.append("CPU",CPU)
+        pcData.append("GPU",GPU)
+        pcData.append("RAM",RAM)
+        pcData.append("Stockage",Stockage)
+        pcData.append("Carte_mere",Carte_mere)
+        pcData.append("PSU",PSU)
+        pcData.append("Price",Price)
+        pcData.append("status", status);
+        pcData.append("type", type);
+        pcData.append("photo", photo);
         
 
         fetch('http://127.0.0.1:8000/api/ajouter', {
             method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({
-                NOM, CPU, GPU, RAM,
-                Stockage, Carte_mere, PSU, Price
-            })
+            body:pcData
         })
         .then(res => res.json())
         .then(data => {
-            alert(data.message);
+            console.log(data.message);
             if (data.data) {
                 setnom("");
                 setcpu("");
@@ -42,6 +52,10 @@ export default function Ajouter() {
                 setCarte_mere("");
                 setpsu("");
                 setprice("");
+                setstatus("")
+                setstatus("")
+                settype("")
+                setphoto(null)
             }
 
         })
@@ -170,6 +184,25 @@ export default function Ajouter() {
                                 onChange={e => setprice(e.target.value)}
                                 placeholder="12000" required />
                         </div>
+                        <div className="input-group">
+                            <label>Status </label>
+                            <input type="text" value={status}
+                                onChange={e => setstatus(e.target.value)}
+                                placeholder="saisire status" required />
+                        </div>
+                        <div className="input-group">
+                            <label>Type</label>
+                            <input type="text" value={type}
+                                onChange={e => settype(e.target.value)}
+                                placeholder="saisire type" required />
+                        </div>
+                        <div className="input-group">
+                            <label>Photo</label>
+                            <input type="file" 
+                                onChange={e => setphoto(e.target.files[0])}
+                                placeholder="Ajouter photo" required />
+                        </div>
+                        
 
                     </div>
 

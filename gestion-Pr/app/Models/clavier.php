@@ -11,5 +11,8 @@ class clavier extends Model
         "nom",
         "description",
         "price",
+        'photo',
+        'status',
+        'type',
     ];
 }

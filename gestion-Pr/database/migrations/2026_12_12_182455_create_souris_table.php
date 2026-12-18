@@ -16,6 +16,9 @@ return new class extends Migration
             $table->string('nom');
             $table->string('description');
             $table->string('price');
+            $table->string("photo");
+            $table->string('status');
+            $table->string('type');
             $table->timestamps();
         });
     }
