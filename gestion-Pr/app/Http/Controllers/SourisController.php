@@ -17,12 +17,15 @@ class SourisController extends Controller
             'status'=>'required',
             'type'=>'required',
         ]);
-        $photo=$request->file('image')->store('image','public');
-        $Validated['photo']=$photo;
+        $photo=$request->file('photo')->store('souris','public');
+        $validation['photo']=$photo;
         $souris=souris::create($validation);
         return response()->json([
-        'message'=>'soouri ajouter succes',
-        'data'=>$souris,
+        'message'=>'souri ajouter succes',
+        'data'=>$souris ,
         ],201);
+    }
+    public function Retour(){
+        return response()->json(souris::all());
     }
 }

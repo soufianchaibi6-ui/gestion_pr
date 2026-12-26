@@ -16,13 +16,16 @@ class EcranController extends Controller
             'status'=>'required',
             'type'=>'required',
         ]);
-        $photo=$request->file('photo')->store('image','public');
-        $validated['photo']=$photo;
+        $photo=$request->file('photo')->store('ecran','public');
+        $validation['photo']=$photo;
         $ecran=ecrans::create($validation);
             return response()->json([
                 'message'=>'clavier ajouter succes',
                 'data'=>$ecran,
             ],201);
         
+    }
+    public function Retour(){
+        return response()->json(ecrans::all());
     }
 }

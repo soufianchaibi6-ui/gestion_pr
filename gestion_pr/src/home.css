@@ -1,0 +1,2335 @@
+/* /* =====================================================
+MA BOUTIQUE : ambiance "Vice" (coucher de soleil néon)
+-----------------------------------------------------
+Inspiration : le côté cinéma / été / néon des sites de
+jeux vidéo modernes (grands titres, ciel rose-orange,
+palmiers, bande défilante). Aucun logo ni visuel officiel
+n'est utilisé : tout est dessiné en CSS / SVG.
+
+Deux thèmes :
+- "dark" (par défaut) = Vice night
+- "light" = Vice day
+
+Sommaire :
+1. Couleurs et variables
+2. Base
+3. Barre du haut
+4. Hero (ciel, soleil, palmiers)
+5. Bande défilante
+6. Recherche et filtres
+7. Cartes produits
+8. Boutons
+9. Chargement / erreur / vide
+10. Pourquoi nous
+11. Pied de page
+12. Boutons flottants
+13. Fenêtres (aperçu produit)
+14. Panier
+15. Commande (checkout)
+16. Message en bas (toast)
+17. Téléphone et petits écrans
+===================================================== */
+
+/* Polices : Anton (grands titres), DM Sans (texte) */
+@import url("https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;700&display=swap");
+
+/* =====================================================
+1. COULEURS ET VARIABLES
+===================================================== */
+
+.shop {
+/* ----- Mode clair : "Vice day" ----- */
+--paper: #fff3e3; /* fond de la page */
+--paper-2: #ffe6cc; /* fond un peu plus foncé */
+--card: #ffffff; /* fond des cartes */
+--ink: #2a1236; /* texte principal */
+--muted: #7a6586; /* texte secondaire */
+--edge: rgba(42, 18, 54, 0.16); /* bordures fines */
+--line: rgba(42, 18, 54, 0.16); /* traits */
+--field: #fff9f1; /* fond des champs */
+--nav-bg: rgba(255, 243, 227, 0.82);
+--shadow-card: 0 10px 28px rgba(110, 40, 70, 0.14);
+--shadow-lg: 0 24px 60px rgba(110, 40, 70, 0.28);
+
+/* ----- Couleurs du coucher de soleil ----- */
+--pink: #ff3d8b;
+--orange: #ff8a3d;
+--gold: #ffcf4a;
+--hl: #ffcf4a;
+--ok: #1fb36b;
+--danger: #ff3d5e;
+--sunset: linear-gradient(120deg, #ff3d8b 0%, #ff8a3d 55%, #ffcf4a 100%);
+
+/* ----- Une couleur par catégorie ----- */
+--c-fixe: #4f8cff; /* PC fixe : bleu électrique */
+--c-portable: #ff6a3d; /* PC portable : orange feu */
+--c-ecran: #19d3b5; /* Écran : turquoise */
+--c-souris: #ffc233; /* Souris : jaune soleil */
+--c-clavier: #ff4f9a; /* Clavier : rose néon */
+--c-accessoire: #8bd450; /* Accessoire : vert lime */
+
+/* Couleur par défaut (éléments sans catégorie) */
+--cat: var(--pink);
+--cat-ink: #1a0614; /* texte posé sur --cat (toujours foncé) */
+
+--font-title: "Anton", Impact, "Arial Narrow", sans-serif;
+--font-body: "DM Sans", "Segoe UI", system-ui, Arial, sans-serif;
+
+--r-sm: 8px;
+--r-md: 12px;
+--r-lg: 18px;
+}
+
+/* ----- Mode sombre : "Vice night" ----- */
+.shop[data-theme="dark"] {
+--paper: #0e0817;
+--paper-2: #170c26;
+--card: #1a0f2c;
+--ink: #fff7f0;
+--muted: #b9a9cf;
+--edge: rgba(255, 255, 255, 0.14);
+--line: rgba(255, 255, 255, 0.12);
+--field: rgba(255, 255, 255, 0.06);
+--nav-bg: rgba(14, 8, 23, 0.78);
+--shadow-card: 0 12px 34px rgba(0, 0, 0, 0.45);
+--shadow-lg: 0 26px 70px rgba(0, 0, 0, 0.65);
+}
+
+/* ----- Application de la couleur selon la catégorie ----- */
+.shop [data-cat="fixe"] { --cat: var(--c-fixe); }
+.shop [data-cat="portable"] { --cat: var(--c-portable); }
+.shop [data-cat="ecran"] { --cat: var(--c-ecran); }
+.shop [data-cat="souris"] { --cat: var(--c-souris); }
+.shop [data-cat="clavier"] { --cat: var(--c-clavier); }
+.shop [data-cat="accessoire"] { --cat: var(--c-accessoire); }
+
+/* =====================================================
+2. BASE
+===================================================== */
+
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+-webkit-tap-highlight-color: transparent;
+}
+
+html {
+scroll-behavior: smooth;
+}
+
+.shop {
+position: relative;
+min-height: 100vh;
+display: flex;
+flex-direction: column;
+overflow-x: hidden;
+font-family: var(--font-body);
+color: var(--ink);
+background: var(--paper);
+transition: background-color 0.3s, color 0.3s;
+-webkit-font-smoothing: antialiased;
+}
+
+/* Fin grain de pellicule par-dessus la page (effet "film") */
+.shop::before {
+content: "";
+position: fixed;
+inset: 0;
+z-index: 1;
+pointer-events: none;
+opacity: 0.06;
+mix-blend-mode: multiply;
+background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.shop[data-theme="dark"]::before {
+opacity: 0.07;
+mix-blend-mode: screen;
+}
+
+.shop button {
+font-family: inherit;
+cursor: pointer;
+}
+
+/* Titres : gros, condensés, en majuscules */
+.shop h1,
+.shop h2,
+.shop h3 {
+font-family: var(--font-title);
+font-weight: 400;
+letter-spacing: 0.02em;
+text-transform: uppercase;
+text-wrap: balance;
+}
+
+.shop ::selection {
+background: var(--pink);
+color: #fff;
+}
+
+/* Navigation au clavier : contour bien visible */
+.shop :focus-visible {
+outline: 3px solid var(--gold);
+outline-offset: 2px;
+border-radius: 6px;
+}
+
+.shop *,
+html {
+scrollbar-width: thin;
+scrollbar-color: var(--pink) transparent;
+}
+
+/* Chiffres de même largeur */
+.price,
+.line-total,
+.total,
+.sum-line,
+.specs span,
+.hero-stats b {
+font-variant-numeric: tabular-nums;
+}
+
+/* =====================================================
+3. BARRE DU HAUT
+===================================================== */
+
+.topbar {
+position: sticky;
+top: 0;
+z-index: 50;
+display: flex;
+align-items: center;
+gap: 16px;
+padding: 14px 5vw;
+background: var(--nav-bg);
+-webkit-backdrop-filter: blur(12px);
+backdrop-filter: blur(12px);
+border-bottom: 1px solid var(--edge);
+}
+
+/* Fine ligne dégradée sous la barre */
+.topbar::after {
+content: "";
+position: absolute;
+left: 0;
+right: 0;
+bottom: -1px;
+height: 2px;
+background: var(--sunset);
+opacity: 0.9;
+}
+
+.logo {
+display: flex;
+align-items: center;
+gap: 10px;
+font-family: var(--font-title);
+font-size: 1.5rem;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+color: var(--ink);
+text-decoration: none;
+}
+
+/* Petit soleil à rayures à côté du nom */
+.logo-dot {
+width: 24px;
+height: 24px;
+border-radius: 50%;
+background: linear-gradient(180deg, var(--gold), var(--orange) 55%, var(--pink));
+-webkit-mask-image: linear-gradient(#000 0 58%, transparent 58% 66%, #000 66% 78%, transparent 78% 86%, #000 86%);
+mask-image: linear-gradient(#000 0 58%, transparent 58% 66%, #000 66% 78%, transparent 78% 86%, #000 86%);
+transition: transform 0.4s;
+}
+
+.logo:hover .logo-dot {
+transform: rotate(180deg);
+}
+
+.topbar nav {
+display: flex;
+gap: 4px;
+margin-left: auto;
+}
+
+.topbar nav a {
+position: relative;
+padding: 7px 14px;
+color: var(--ink);
+font-size: 0.82rem;
+font-weight: 700;
+letter-spacing: 0.12em;
+text-transform: uppercase;
+text-decoration: none;
+opacity: 0.85;
+transition: opacity 0.15s;
+}
+
+/* Trait qui se dessine sous le lien au survol */
+.topbar nav a::after {
+content: "";
+position: absolute;
+left: 14px;
+right: 14px;
+bottom: 2px;
+height: 2px;
+background: var(--sunset);
+transform: scaleX(0);
+transform-origin: left;
+transition: transform 0.25s;
+}
+
+.topbar nav a:hover {
+opacity: 1;
+}
+
+.topbar nav a:hover::after {
+transform: scaleX(1);
+}
+
+.top-actions {
+display: flex;
+gap: 10px;
+}
+
+/* Boutons ronds (thème, panier) */
+.icon-btn {
+position: relative;
+width: 42px;
+height: 42px;
+display: grid;
+place-items: center;
+border: 1px solid var(--edge);
+border-radius: 50%;
+background: var(--card);
+color: var(--ink);
+transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+
+.icon-btn:hover {
+transform: translateY(-2px);
+border-color: var(--pink);
+box-shadow: 0 0 0 3px rgba(255, 61, 139, 0.25);
+}
+
+/* Pastille du nombre d'articles dans le panier */
+.cart-badge {
+position: absolute;
+top: -6px;
+right: -6px;
+min-width: 21px;
+height: 21px;
+padding: 0 5px;
+display: grid;
+place-items: center;
+border-radius: 999px;
+background: var(--sunset);
+color: #1a0614;
+font-size: 0.72rem;
+font-weight: 700;
+animation: pop 0.35s;
+}
+
+@keyframes pop {
+0% { transform: scale(0.5); }
+60% { transform: scale(1.25); }
+100% { transform: scale(1); }
+}
+
+/* =====================================================
+4. HERO (ciel, soleil, palmiers)
+===================================================== */
+
+.hero {
+position: relative;
+isolation: isolate;
+min-height: min(92vh, 800px);
+display: flex;
+align-items: center;
+justify-content: center;
+padding: 90px 5vw 150px;
+overflow: hidden;
+text-align: center;
+/* Le ciel : du violet profond jusqu'à l'orange doré à l'horizon */
+background:
+radial-gradient(ellipse 70% 40% at 50% 100%, rgba(255, 207, 74, 0.85), transparent 70%),
+linear-gradient(
+180deg,
+#1c0838 0%,
+#4a1670 30%,
+#b0287e 58%,
+#ff5c6c 78%,
+#ff9a4a 92%,
+#ffcf4a 100%
+);
+}
+
+/* Fondu en bas du hero vers la couleur de la page */
+.hero::after {
+content: "";
+position: absolute;
+left: 0;
+right: 0;
+bottom: 0;
+height: 170px;
+z-index: 1;
+pointer-events: none;
+background: linear-gradient(180deg, transparent, var(--paper));
+}
+
+/* Décor (soleil + palmiers) derrière le texte */
+.hero-sky {
+position: absolute;
+inset: 0;
+z-index: -1;
+pointer-events: none;
+}
+
+/* Soleil à rayures : les rayures grossissent vers le bas */
+.hero-sun {
+position: absolute;
+left: 50%;
+bottom: -4%;
+width: min(54vw, 460px);
+aspect-ratio: 1;
+border-radius: 50%;
+background: linear-gradient(180deg, #fff3b0 0%, #ffcf4a 28%, #ff8a3d 60%, #ff3d8b 100%);
+box-shadow: 0 0 120px 30px rgba(255, 120, 90, 0.45);
+transform: translate(-50%, calc(var(--sy, 0) * 0.28px));
+-webkit-mask-image: linear-gradient(
+180deg,
+#000 0 54%,
+transparent 54% 57%,
+#000 57% 64%,
+transparent 64% 68%,
+#000 68% 75%,
+transparent 75% 80%,
+#000 80% 87%,
+transparent 87% 93%,
+#000 93%
+);
+mask-image: linear-gradient(
+180deg,
+#000 0 54%,
+transparent 54% 57%,
+#000 57% 64%,
+transparent 64% 68%,
+#000 68% 75%,
+transparent 75% 80%,
+#000 80% 87%,
+transparent 87% 93%,
+#000 93%
+);
+}
+
+/* Palmiers en silhouette (parallaxe : ils bougent moins vite que la page) */
+.palms {
+position: absolute;
+bottom: -12px;
+width: auto;
+fill: #12061c;
+}
+
+.palms-left {
+left: -1vw;
+height: min(72%, 560px);
+transform: translateY(calc(var(--sy, 0) * 0.12px));
+}
+
+.palms-right {
+right: -3vw;
+height: min(58%, 440px);
+transform: translateY(calc(var(--sy, 0) * 0.16px)) scaleX(-1);
+}
+
+/* Contenu du hero */
+.hero-content {
+position: relative;
+z-index: 2;
+max-width: 1000px;
+transform: translateY(calc(var(--sy, 0) * -0.06px));
+}
+
+.hero-kicker {
+display: inline-block;
+margin-bottom: 18px;
+padding: 6px 16px;
+border: 1px solid rgba(255, 255, 255, 0.55);
+border-radius: 999px;
+background: rgba(18, 6, 28, 0.35);
+color: #fff;
+font-size: 0.78rem;
+font-weight: 700;
+letter-spacing: 0.26em;
+text-transform: uppercase;
+animation: fadeUp 0.7s both;
+}
+
+/* Énorme titre sur 3 lignes */
+.hero h1 {
+color: #fff;
+font-size: clamp(3.2rem, 12vw, 9rem);
+line-height: 0.9;
+font-style: italic;
+text-shadow: 0 6px 40px rgba(30, 6, 50, 0.55);
+animation: fadeUp 0.8s 0.1s both;
+}
+
+.hero h1 span {
+display: block;
+}
+
+/* La ligne du milieu a le dégradé du coucher de soleil */
+.hero h1 .hot {
+background: linear-gradient(90deg, #ffe27a, #ff8a3d 45%, #ff3d8b);
+-webkit-background-clip: text;
+background-clip: text;
+color: transparent;
+text-shadow: none;
+filter: drop-shadow(0 4px 24px rgba(255, 61, 139, 0.45));
+}
+
+.hero-sub {
+max-width: 560px;
+margin: 24px auto 0;
+color: rgba(255, 255, 255, 0.92);
+font-size: 1.05rem;
+line-height: 1.6;
+text-shadow: 0 2px 14px rgba(30, 6, 50, 0.6);
+animation: fadeUp 0.8s 0.2s both;
+}
+
+.hero-btns {
+margin-top: 30px;
+display: flex;
+justify-content: center;
+flex-wrap: wrap;
+gap: 14px;
+animation: fadeUp 0.8s 0.3s both;
+}
+
+.btn-primary,
+.btn-ghost {
+padding: 15px 32px;
+border-radius: 999px;
+font-size: 0.9rem;
+font-weight: 700;
+letter-spacing: 0.12em;
+text-transform: uppercase;
+text-decoration: none;
+transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.btn-primary {
+background: #fff;
+color: #1a0614;
+box-shadow: 0 10px 30px rgba(30, 6, 50, 0.4);
+}
+
+.btn-primary:hover {
+transform: translateY(-3px);
+box-shadow: 0 16px 40px rgba(255, 61, 139, 0.55);
+}
+
+.btn-ghost {
+border: 2px solid rgba(255, 255, 255, 0.85);
+color: #fff;
+}
+
+.btn-ghost:hover {
+transform: translateY(-3px);
+background: rgba(255, 255, 255, 0.16);
+}
+
+/* Chiffres sous les boutons */
+.hero-stats {
+margin-top: 40px;
+display: flex;
+justify-content: center;
+flex-wrap: wrap;
+gap: clamp(22px, 5vw, 64px);
+animation: fadeUp 0.8s 0.45s both;
+}
+
+.hero-stats div {
+display: flex;
+flex-direction: column;
+align-items: center;
+}
+
+.hero-stats b {
+color: #fff;
+font-family: var(--font-title);
+font-size: 2.1rem;
+font-weight: 400;
+letter-spacing: 0.03em;
+line-height: 1;
+}
+
+.hero-stats span {
+margin-top: 6px;
+color: rgba(255, 255, 255, 0.8);
+font-size: 0.72rem;
+font-weight: 700;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+}
+
+@keyframes fadeUp {
+from { opacity: 0; transform: translateY(24px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+/* =====================================================
+5. BANDE DÉFILANTE
+===================================================== */
+
+.ticker {
+position: relative;
+z-index: 3;
+width: calc(100% + 24px);
+margin: -26px -12px 0;
+padding: 12px 0;
+overflow: hidden;
+background: var(--sunset);
+color: #1a0614;
+transform: rotate(-1.2deg);
+box-shadow: 0 8px 24px rgba(255, 61, 139, 0.35);
+}
+
+.ticker-track {
+display: flex;
+width: max-content;
+animation: marquee 32s linear infinite;
+}
+
+.ticker-track span {
+display: inline-flex;
+align-items: center;
+gap: 28px;
+padding-right: 28px;
+font-family: var(--font-title);
+font-size: 1.15rem;
+letter-spacing: 0.08em;
+text-transform: uppercase;
+white-space: nowrap;
+}
+
+/* Petit losange entre chaque mot */
+.ticker-track span::after {
+content: "";
+width: 9px;
+height: 9px;
+background: #1a0614;
+transform: rotate(45deg);
+}
+
+@keyframes marquee {
+to { transform: translateX(-50%); }
+}
+
+/* =====================================================
+6. RECHERCHE ET FILTRES
+===================================================== */
+
+.toolbar {
+width: 100%;
+max-width: 1280px;
+margin: 0 auto;
+padding: 64px 5vw 0;
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+gap: 14px;
+scroll-margin-top: 70px;
+}
+
+/* Titre de la section boutique */
+.section-head {
+flex: 1 1 100%;
+margin-bottom: 10px;
+}
+
+.section-head h2 {
+font-size: clamp(2.4rem, 6vw, 4.2rem);
+line-height: 1;
+font-style: italic;
+}
+
+.section-head h2 em {
+padding-right: 6px;
+background: var(--sunset);
+-webkit-background-clip: text;
+background-clip: text;
+color: transparent;
+font-style: italic;
+}
+
+.section-head p {
+margin-top: 10px;
+color: var(--muted);
+}
+
+/* Champ de recherche avec loupe */
+.search {
+flex: 1 1 100%;
+padding: 16px 18px 16px 52px;
+border: 1px solid var(--edge);
+border-radius: var(--r-md);
+background-color: var(--card);
+background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff3d8b' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E");
+background-repeat: no-repeat;
+background-position: 18px center;
+background-size: 22px;
+color: var(--ink);
+font-family: inherit;
+font-size: 1rem;
+outline: none;
+transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.search::placeholder {
+color: var(--muted);
+}
+
+.search:focus {
+border-color: var(--pink);
+box-shadow: 0 0 0 4px rgba(255, 61, 139, 0.25);
+}
+
+.chips {
+display: flex;
+flex-wrap: wrap;
+gap: 8px;
+}
+
+.chips.cats {
+flex: 1 1 100%;
+}
+
+/* Bouton filtre (pastille) */
+.chip {
+display: inline-flex;
+align-items: center;
+gap: 8px;
+padding: 9px 16px;
+border: 1px solid var(--edge);
+border-radius: 999px;
+background: var(--card);
+color: var(--ink);
+font-size: 0.8rem;
+font-weight: 700;
+letter-spacing: 0.08em;
+text-transform: uppercase;
+white-space: nowrap;
+transition: transform 0.15s, background 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+
+.chip.small {
+padding: 6px 12px;
+font-size: 0.72rem;
+font-weight: 500;
+}
+
+/* Petit rond de couleur devant les catégories */
+.chip[data-cat]::before {
+content: "";
+width: 10px;
+height: 10px;
+border-radius: 50%;
+background: var(--cat);
+box-shadow: 0 0 10px var(--cat);
+}
+
+.chip:hover {
+transform: translateY(-2px);
+border-color: var(--cat);
+}
+
+/* Filtre actif : rempli avec la couleur de la catégorie */
+.chip.active {
+border-color: transparent;
+background: var(--cat);
+color: var(--cat-ink);
+box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+.chip.active[data-cat]::before {
+background: var(--cat-ink);
+box-shadow: none;
+}
+
+.chip.fav-chip.active {
+background: var(--danger);
+color: #fff;
+}
+
+.count {
+padding: 0 7px;
+border-radius: 999px;
+background: rgba(0, 0, 0, 0.16);
+font-size: 0.72rem;
+}
+
+/* Liste de tri avec flèche personnalisée */
+.sort,
+.field select {
+appearance: none;
+-webkit-appearance: none;
+background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff3d8b' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+background-repeat: no-repeat;
+background-position: right 12px center;
+background-size: 16px;
+}
+
+.sort {
+margin-left: auto;
+padding: 10px 38px 10px 14px;
+border: 1px solid var(--edge);
+border-radius: 10px;
+background-color: var(--card);
+color: var(--ink);
+font-family: inherit;
+font-size: 0.88rem;
+font-weight: 500;
+outline: none;
+cursor: pointer;
+}
+
+/* Les options des listes doivent rester lisibles dans les deux thèmes */
+.sort option,
+.field select option {
+background: var(--card);
+color: var(--ink);
+}
+
+.result-count {
+flex: 1 1 100%;
+color: var(--muted);
+font-size: 0.82rem;
+font-weight: 500;
+letter-spacing: 0.05em;
+text-transform: uppercase;
+}
+
+.link-btn {
+margin-left: 12px;
+border: none;
+background: none;
+color: var(--pink);
+font-weight: 700;
+text-decoration: underline;
+text-underline-offset: 3px;
+}
+
+/* =====================================================
+7. CARTES PRODUITS
+===================================================== */
+
+.grid {
+flex: 1;
+width: 100%;
+max-width: 1280px;
+margin: 0 auto;
+padding: 28px 5vw 80px;
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+gap: 28px;
+align-content: start;
+}
+
+.product {
+position: relative;
+display: flex;
+flex-direction: column;
+border: 1px solid var(--edge);
+border-top: 4px solid var(--cat);
+border-radius: var(--r-lg);
+background: var(--card);
+overflow: hidden;
+box-shadow: var(--shadow-card);
+transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+animation: rise 0.55s both;
+}
+
+@keyframes rise {
+from { opacity: 0; transform: translateY(18px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+/* Au survol (souris) : la carte monte et brille de sa couleur */
+@media (hover: hover) {
+.product:hover {
+transform: translateY(-8px);
+border-color: var(--cat);
+box-shadow: var(--shadow-lg), 0 0 40px -6px var(--cat);
+}
+
+.product:hover .product-media img {
+transform: scale(1.06);
+}
+
+.product:hover .quick {
+transform: translateY(0);
+}
+}
+
+/* ----- Zone de l'image ----- */
+.product-media {
+position: relative;
+aspect-ratio: 4 / 3;
+border-bottom: 1px solid var(--edge);
+background: rgba(128, 128, 128, 0.14);
+background: radial-gradient(
+circle at 50% 35%,
+color-mix(in srgb, var(--cat) 30%, var(--card)),
+var(--card) 85%
+);
+overflow: hidden;
+cursor: pointer;
+}
+
+.product-media img {
+width: 100%;
+height: 100%;
+display: block;
+object-fit: cover;
+transition: transform 0.6s;
+}
+
+/* Petits produits : on montre l'image entière */
+.product[data-cat="souris"] .product-media img,
+.product[data-cat="clavier"] .product-media img,
+.product[data-cat="accessoire"] .product-media img,
+.product[data-cat="ecran"] .product-media img {
+object-fit: contain;
+padding: 14px;
+}
+
+/* Bandeau "Aperçu rapide" */
+.quick {
+position: absolute;
+left: 0;
+right: 0;
+bottom: 0;
+padding: 10px;
+background: rgba(14, 8, 23, 0.82);
+-webkit-backdrop-filter: blur(6px);
+backdrop-filter: blur(6px);
+color: #fff;
+font-size: 0.75rem;
+font-weight: 700;
+letter-spacing: 0.16em;
+text-align: center;
+text-transform: uppercase;
+transform: translateY(100%);
+transition: transform 0.25s;
+}
+
+/* Étiquette "Gamer" */
+.badge {
+position: absolute;
+top: 12px;
+left: 12px;
+padding: 4px 10px;
+border-radius: 6px;
+background: var(--sunset);
+color: #1a0614;
+font-size: 0.7rem;
+font-weight: 700;
+letter-spacing: 0.14em;
+text-transform: uppercase;
+transform: rotate(-4deg);
+box-shadow: 0 4px 14px rgba(255, 61, 139, 0.45);
+}
+
+.badge.static {
+position: static;
+transform: none;
+}
+
+/* Bouton cœur (favoris) */
+.heart {
+position: absolute;
+top: 10px;
+right: 10px;
+width: 38px;
+height: 38px;
+display: grid;
+place-items: center;
+border: 1px solid var(--edge);
+border-radius: 50%;
+background: rgba(14, 8, 23, 0.55);
+-webkit-backdrop-filter: blur(6px);
+backdrop-filter: blur(6px);
+color: #fff;
+transition: transform 0.15s;
+}
+
+.heart svg {
+fill: none;
+}
+
+.heart:hover {
+transform: scale(1.12);
+}
+
+.heart.on {
+color: var(--pink);
+animation: pop 0.4s;
+}
+
+.heart.on svg {
+fill: currentColor;
+}
+
+/* ----- Texte de la carte ----- */
+.product-body {
+flex: 1;
+display: flex;
+flex-direction: column;
+padding: 16px 18px 18px;
+}
+
+/* Étiquette de catégorie */
+.cat-tag {
+align-self: flex-start;
+padding: 3px 10px;
+border-radius: 4px;
+background: var(--cat);
+color: var(--cat-ink);
+font-size: 0.68rem;
+font-weight: 700;
+letter-spacing: 0.14em;
+text-transform: uppercase;
+}
+
+/* Titre : 2 lignes maximum pour aligner toutes les cartes */
+.product h2 {
+margin-top: 10px;
+min-height: 2.4em;
+font-size: 1.35rem;
+line-height: 1.2;
+display: -webkit-box;
+-webkit-line-clamp: 2;
+-webkit-box-orient: vertical;
+overflow: hidden;
+}
+
+/* Caractéristiques : style "fiche technique" */
+.specs {
+list-style: none;
+margin-top: 12px;
+font-size: 0.86rem;
+}
+
+.specs li {
+display: flex;
+justify-content: space-between;
+gap: 14px;
+padding: 6px 0;
+border-bottom: 1px dashed var(--line);
+}
+
+.specs li:last-child {
+border-bottom: none;
+}
+
+.specs b {
+flex-shrink: 0;
+color: var(--muted);
+font-weight: 500;
+}
+
+.specs span {
+min-width: 0;
+font-weight: 700;
+text-align: right;
+overflow: hidden;
+text-overflow: ellipsis;
+white-space: nowrap;
+}
+
+/* Pied de carte : prix + bouton */
+.product-foot {
+margin-top: auto;
+padding-top: 16px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 10px;
+border-top: 1px dashed var(--line);
+}
+
+.product-foot {
+margin-top: auto;
+}
+
+.price {
+font-family: var(--font-title);
+font-size: 1.8rem;
+font-weight: 400;
+letter-spacing: 0.02em;
+line-height: 1;
+}
+
+.price small {
+margin-left: 2px;
+color: var(--muted);
+font-family: var(--font-body);
+font-size: 0.8rem;
+font-weight: 700;
+}
+
+/* =====================================================
+8. BOUTONS PRINCIPAUX
+===================================================== */
+
+.add-btn,
+.buy-btn {
+padding: 11px 18px;
+border: none;
+border-radius: 10px;
+font-size: 0.8rem;
+font-weight: 700;
+letter-spacing: 0.1em;
+text-transform: uppercase;
+transition: transform 0.15s, box-shadow 0.2s, filter 0.2s;
+}
+
+/* "Ajouter" : couleur de la catégorie */
+.add-btn {
+background: var(--cat);
+color: var(--cat-ink);
+}
+
+/* "Acheter / Commander" : dégradé coucher de soleil */
+.buy-btn {
+padding: 15px 18px;
+background: var(--sunset);
+color: #1a0614;
+font-size: 0.9rem;
+}
+
+.add-btn:hover,
+.buy-btn:hover:not(:disabled) {
+transform: translateY(-2px);
+filter: brightness(1.08);
+box-shadow: 0 10px 26px rgba(255, 61, 139, 0.4);
+}
+
+.add-btn:active,
+.buy-btn:active {
+transform: translateY(1px) scale(0.98);
+}
+
+.buy-btn:disabled {
+opacity: 0.6;
+cursor: not-allowed;
+}
+
+/* =====================================================
+9. CHARGEMENT / ERREUR / VIDE
+===================================================== */
+
+.skeleton {
+padding: 14px;
+gap: 12px;
+animation: none;
+}
+
+.sk {
+border-radius: var(--r-sm);
+background: linear-gradient(90deg, var(--line) 25%, transparent 50%, var(--line) 75%);
+background-size: 200% 100%;
+animation: shimmer 1.4s infinite;
+}
+
+.sk-img { aspect-ratio: 4 / 3; }
+.sk-line { height: 16px; }
+.sk-line.short { width: 70%; }
+.sk-line.shorter { width: 40%; }
+
+@keyframes shimmer {
+to { background-position: -200% 0; }
+}
+
+.state-box {
+grid-column: 1 / -1;
+padding: 60px 20px;
+border: 1px dashed var(--edge);
+border-radius: var(--r-lg);
+background: var(--card);
+text-align: center;
+}
+
+.state-mark {
+display: inline-grid;
+place-items: center;
+width: 68px;
+height: 68px;
+margin-bottom: 12px;
+border-radius: 50%;
+background: var(--sunset);
+color: #1a0614;
+font-family: var(--font-title);
+font-size: 2.2rem;
+box-shadow: 0 10px 30px rgba(255, 61, 139, 0.4);
+}
+
+.state-box p {
+margin: 8px 0 20px;
+color: var(--muted);
+}
+
+.state-box button {
+padding: 12px 26px;
+border: none;
+border-radius: 999px;
+background: var(--sunset);
+color: #1a0614;
+font-weight: 700;
+letter-spacing: 0.1em;
+text-transform: uppercase;
+}
+
+/* =====================================================
+10. POURQUOI NOUS
+===================================================== */
+
+.features {
+position: relative;
+padding: 80px 5vw 90px;
+background: var(--paper-2);
+text-align: center;
+scroll-margin-top: 70px;
+}
+
+.features > h2 {
+margin-bottom: 40px;
+font-size: clamp(2rem, 5vw, 3.4rem);
+font-style: italic;
+}
+
+.features-grid {
+max-width: 1100px;
+margin: 0 auto;
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+gap: 22px;
+}
+
+.feature {
+padding: 30px 18px;
+border: 1px solid var(--edge);
+border-radius: var(--r-lg);
+background: var(--card);
+box-shadow: var(--shadow-card);
+transition: transform 0.25s, border-color 0.25s;
+animation: rise 0.5s both;
+}
+
+@media (hover: hover) {
+.feature:hover {
+transform: translateY(-6px);
+border-color: var(--pink);
+}
+}
+
+/* Gros numéro "contour" (01, 02...) */
+.feature-icon {
+display: inline-block;
+font-family: var(--font-title);
+font-size: 3.4rem;
+line-height: 1;
+color: transparent;
+-webkit-text-stroke: 2px var(--c-fixe);
+}
+
+.feature:nth-child(1) .feature-icon { -webkit-text-stroke-color: var(--c-fixe); }
+.feature:nth-child(2) .feature-icon { -webkit-text-stroke-color: var(--c-portable); }
+.feature:nth-child(3) .feature-icon { -webkit-text-stroke-color: var(--c-ecran); }
+.feature:nth-child(4) .feature-icon { -webkit-text-stroke-color: var(--c-clavier); }
+
+.feature h3 {
+margin-top: 12px;
+font-size: 1.25rem;
+}
+
+.feature p {
+margin-top: 6px;
+color: var(--muted);
+font-size: 0.9rem;
+}
+
+/* =====================================================
+11. PIED DE PAGE
+===================================================== */
+
+.footer {
+position: relative;
+padding: 38px 5vw;
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 10px;
+background: #0a0510;
+color: #f4ecf9;
+text-align: center;
+font-size: 0.92rem;
+}
+
+/* Ligne dégradée en haut du pied de page */
+.footer::before {
+content: "";
+position: absolute;
+top: 0;
+left: 0;
+right: 0;
+height: 3px;
+background: var(--sunset);
+}
+
+.footer a {
+color: var(--gold);
+font-weight: 700;
+text-decoration: none;
+}
+
+.footer a:hover {
+text-decoration: underline;
+text-underline-offset: 3px;
+}
+
+/* =====================================================
+12. BOUTONS FLOTTANTS
+===================================================== */
+
+.float-wa {
+position: fixed;
+left: 20px;
+bottom: 22px;
+z-index: 60;
+padding: 11px 18px;
+border-radius: 999px;
+background: #25d366;
+color: #06240f;
+font-size: 0.82rem;
+font-weight: 700;
+letter-spacing: 0.06em;
+text-decoration: none;
+box-shadow: 0 10px 26px rgba(37, 211, 102, 0.4);
+transition: transform 0.15s;
+}
+
+.float-wa:hover {
+transform: translateY(-2px);
+}
+
+.to-top {
+position: fixed;
+right: 20px;
+bottom: 22px;
+z-index: 60;
+width: 44px;
+height: 44px;
+border: 1px solid var(--edge);
+border-radius: 50%;
+background: var(--card);
+color: var(--ink);
+font-size: 1.2rem;
+font-weight: 700;
+box-shadow: var(--shadow-card);
+opacity: 0;
+transform: translateY(20px);
+pointer-events: none;
+transition: 0.25s;
+}
+
+.to-top.show {
+opacity: 1;
+transform: translateY(0);
+pointer-events: auto;
+}
+
+.to-top:hover {
+border-color: var(--pink);
+color: var(--pink);
+}
+
+/* =====================================================
+13. FENÊTRES (aperçu produit + commande)
+===================================================== */
+
+.modal-wrap {
+position: fixed;
+inset: 0;
+z-index: 120;
+display: grid;
+place-items: center;
+padding: 20px;
+background: rgba(10, 4, 18, 0.72);
+-webkit-backdrop-filter: blur(6px);
+backdrop-filter: blur(6px);
+animation: fadeIn 0.2s;
+}
+
+@keyframes fadeIn {
+from { opacity: 0; }
+to { opacity: 1; }
+}
+
+.modal,
+.checkout {
+position: relative;
+max-height: 92vh;
+overflow-y: auto;
+border: 1px solid var(--edge);
+border-radius: 22px;
+background: var(--card);
+box-shadow: var(--shadow-lg);
+animation: zoomIn 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.15);
+}
+
+@keyframes zoomIn {
+from { opacity: 0; transform: scale(0.94) translateY(14px); }
+to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* ----- Aperçu produit ----- */
+.modal {
+width: min(920px, 100%);
+display: grid;
+grid-template-columns: 1fr 1fr;
+border-top: 6px solid var(--cat);
+}
+
+.modal > img {
+width: 100%;
+height: 100%;
+min-height: 300px;
+object-fit: contain;
+padding: 22px;
+border-right: 1px solid var(--edge);
+background: rgba(128, 128, 128, 0.14);
+background: radial-gradient(
+circle at 50% 40%,
+color-mix(in srgb, var(--cat) 34%, var(--card)),
+var(--card) 80%
+);
+}
+
+.modal-info {
+padding: 32px 28px;
+display: flex;
+flex-direction: column;
+}
+
+.modal-info .tags {
+display: flex;
+gap: 8px;
+margin-bottom: 4px;
+}
+
+.modal-info h2 {
+margin-top: 6px;
+font-size: 2rem;
+line-height: 1.05;
+}
+
+.specs.big {
+font-size: 0.95rem;
+}
+
+.big-price {
+margin-top: 18px;
+align-self: flex-start;
+font-size: 2.8rem;
+background: var(--sunset);
+-webkit-background-clip: text;
+background-clip: text;
+color: transparent;
+}
+
+.big-price small {
+-webkit-text-fill-color: var(--muted);
+}
+
+.modal-btns {
+margin-top: 20px;
+display: flex;
+flex-direction: column;
+gap: 12px;
+}
+
+.modal-btns .add-btn,
+.modal-btns .buy-btn {
+padding: 15px;
+}
+
+/* Bouton fermer (✕) */
+.modal-close {
+position: absolute;
+top: 14px;
+right: 14px;
+z-index: 3;
+width: 38px;
+height: 38px;
+border: 1px solid var(--edge);
+border-radius: 50%;
+background: var(--card);
+color: var(--ink);
+transition: transform 0.2s, border-color 0.2s;
+}
+
+.modal-close:hover:not(:disabled) {
+border-color: var(--pink);
+transform: rotate(90deg);
+}
+
+/* =====================================================
+14. PANIER (tiroir à droite)
+===================================================== */
+
+.overlay {
+position: fixed;
+inset: 0;
+z-index: 90;
+background: rgba(10, 4, 18, 0.65);
+-webkit-backdrop-filter: blur(4px);
+backdrop-filter: blur(4px);
+opacity: 0;
+pointer-events: none;
+transition: opacity 0.25s;
+}
+
+.overlay.open {
+opacity: 1;
+pointer-events: auto;
+}
+
+.drawer {
+position: fixed;
+top: 0;
+right: 0;
+bottom: 0;
+z-index: 100;
+width: min(430px, 100%);
+display: flex;
+flex-direction: column;
+border-left: 1px solid var(--edge);
+background: var(--paper);
+transform: translateX(105%);
+transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.drawer.open {
+transform: translateX(0);
+box-shadow: -20px 0 60px rgba(0, 0, 0, 0.35);
+}
+
+.drawer-head {
+position: relative;
+display: flex;
+align-items: center;
+justify-content: space-between;
+padding: 20px;
+border-bottom: 1px solid var(--edge);
+}
+
+.drawer-head::after {
+content: "";
+position: absolute;
+left: 0;
+right: 0;
+bottom: -1px;
+height: 2px;
+background: var(--sunset);
+}
+
+.drawer-head h3 {
+font-size: 1.5rem;
+}
+
+.drawer-head button {
+width: 36px;
+height: 36px;
+border: 1px solid var(--edge);
+border-radius: 50%;
+background: var(--card);
+color: var(--ink);
+transition: transform 0.2s, border-color 0.2s;
+}
+
+.drawer-head button:hover {
+border-color: var(--pink);
+transform: rotate(90deg);
+}
+
+.drawer-body {
+flex: 1;
+overflow-y: auto;
+padding: 18px 20px;
+display: flex;
+flex-direction: column;
+gap: 14px;
+}
+
+.empty {
+margin-top: 70px;
+text-align: center;
+color: var(--muted);
+}
+
+/* Ligne du panier : trait de couleur à gauche */
+.cart-row {
+display: grid;
+grid-template-columns: 68px 1fr auto;
+gap: 12px;
+align-items: center;
+padding: 10px;
+border: 1px solid var(--edge);
+border-left: 5px solid var(--cat);
+border-radius: var(--r-md);
+background: var(--card);
+animation: rise 0.3s both;
+}
+
+.cart-row img {
+width: 68px;
+height: 68px;
+border-radius: var(--r-sm);
+background: rgba(128, 128, 128, 0.14);
+object-fit: contain;
+}
+
+.cart-info {
+min-width: 0;
+display: flex;
+flex-direction: column;
+gap: 4px;
+font-size: 0.88rem;
+}
+
+.cart-info strong {
+overflow: hidden;
+text-overflow: ellipsis;
+white-space: nowrap;
+}
+
+.cart-info span {
+color: var(--muted);
+}
+
+.qty {
+display: inline-flex;
+align-items: center;
+gap: 10px;
+margin-top: 4px;
+}
+
+.qty button {
+width: 28px;
+height: 28px;
+border: 1px solid var(--edge);
+border-radius: 50%;
+background: var(--field);
+color: var(--ink);
+font-weight: 700;
+transition: background 0.15s, color 0.15s;
+}
+
+.qty button:hover {
+background: var(--pink);
+color: #fff;
+}
+
+.qty em {
+min-width: 18px;
+font-style: normal;
+font-weight: 700;
+text-align: center;
+}
+
+.line-total {
+font-size: 0.9rem;
+white-space: nowrap;
+}
+
+.drawer-foot {
+padding: 18px 20px 22px;
+display: flex;
+flex-direction: column;
+gap: 12px;
+border-top: 1px solid var(--edge);
+background: var(--card);
+}
+
+.total {
+display: flex;
+justify-content: space-between;
+font-family: var(--font-title);
+font-size: 1.6rem;
+letter-spacing: 0.03em;
+text-transform: uppercase;
+}
+
+.clear-btn {
+border: none;
+background: none;
+color: var(--muted);
+font-size: 0.85rem;
+text-decoration: underline;
+text-underline-offset: 3px;
+}
+
+.clear-btn:hover {
+color: var(--danger);
+}
+
+/* =====================================================
+15. COMMANDE (checkout)
+===================================================== */
+
+.checkout {
+width: min(1000px, 100%);
+}
+
+.checkout-grid {
+display: grid;
+grid-template-columns: 1.4fr 1fr;
+}
+
+.checkout-main {
+padding: 34px 30px;
+}
+
+.checkout-main h2 {
+font-size: 2.1rem;
+line-height: 1.05;
+font-style: italic;
+}
+
+/* Titres "1. Tes informations", "2. Mode de paiement" */
+.step {
+display: inline-block;
+margin: 26px 0 14px;
+padding: 3px 12px;
+border-radius: 4px;
+background: var(--sunset);
+color: #1a0614;
+font-size: 0.95rem;
+letter-spacing: 0.08em;
+}
+
+.fields {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 14px;
+}
+
+.fields .full {
+grid-column: 1 / -1;
+}
+
+.field {
+display: flex;
+flex-direction: column;
+gap: 6px;
+color: var(--muted);
+font-size: 0.74rem;
+font-weight: 700;
+letter-spacing: 0.1em;
+text-transform: uppercase;
+}
+
+.field input,
+.field select,
+.field textarea {
+width: 100%;
+padding: 13px 14px;
+border: 1px solid var(--edge);
+border-radius: 10px;
+background-color: var(--field);
+color: var(--ink);
+font-family: var(--font-body);
+font-size: 0.95rem;
+letter-spacing: normal;
+text-transform: none;
+outline: none;
+resize: none;
+transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.field select {
+padding-right: 38px;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+color: var(--muted);
+opacity: 0.7;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+border-color: var(--pink);
+box-shadow: 0 0 0 4px rgba(255, 61, 139, 0.22);
+}
+
+/* Champ en erreur : bordure rouge + petit tremblement */
+.field.has-error input,
+.field.has-error select {
+border-color: var(--danger);
+animation: shake 0.3s;
+}
+
+.field em {
+color: var(--danger);
+font-size: 0.74rem;
+font-style: normal;
+letter-spacing: normal;
+text-transform: none;
+}
+
+@keyframes shake {
+0%, 100% { transform: translateX(0); }
+25% { transform: translateX(-5px); }
+75% { transform: translateX(5px); }
+}
+
+/* ----- Choix du paiement ----- */
+.pay-options {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 14px;
+}
+
+.pay-tile {
+position: relative;
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+gap: 4px;
+padding: 16px;
+border: 1px solid var(--edge);
+border-radius: var(--r-md);
+background: var(--field);
+color: var(--ink);
+text-align: left;
+transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+
+.pay-tile small {
+color: var(--muted);
+font-size: 0.76rem;
+}
+
+.pay-icon {
+margin-bottom: 4px;
+padding: 2px 9px;
+border-radius: 4px;
+background: var(--sunset);
+color: #1a0614;
+font-family: var(--font-title);
+font-size: 0.95rem;
+letter-spacing: 0.06em;
+}
+
+.pay-tile:hover {
+transform: translateY(-2px);
+border-color: var(--pink);
+}
+
+/* Choix actif : bordure rose + lueur + coche */
+.pay-tile.active {
+border-color: var(--pink);
+box-shadow: 0 0 0 3px rgba(255, 61, 139, 0.28);
+}
+
+.pay-tile.active::after {
+content: "✓";
+position: absolute;
+top: 10px;
+right: 12px;
+width: 22px;
+height: 22px;
+display: grid;
+place-items: center;
+border-radius: 50%;
+background: var(--pink);
+color: #fff;
+font-size: 0.75rem;
+font-weight: 700;
+}
+
+/* ----- Zone du formulaire carte ----- */
+.card-zone {
+margin-top: 18px;
+padding: 18px;
+border: 1px dashed var(--edge);
+border-radius: 16px;
+animation: slideDown 0.35s;
+}
+
+@keyframes slideDown {
+from { opacity: 0; transform: translateY(-12px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+/* Carte bancaire visuelle (se retourne sur le CVC) */
+.credit-card {
+position: relative;
+width: min(340px, 100%);
+height: 200px;
+margin: 0 auto 18px;
+perspective: 1000px;
+}
+
+.cc-face {
+position: absolute;
+inset: 0;
+padding: 20px;
+border-radius: 16px;
+color: #fff;
+backface-visibility: hidden;
+transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+box-shadow: 0 18px 40px rgba(255, 61, 139, 0.32);
+}
+
+/* Face avant : couleurs du coucher de soleil */
+.cc-front {
+display: flex;
+flex-direction: column;
+justify-content: space-between;
+background:
+radial-gradient(circle at 85% 10%, rgba(255, 255, 255, 0.28), transparent 45%),
+linear-gradient(135deg, #5a1a8a 0%, #d6286e 55%, #ff8a3d 100%);
+}
+
+.cc-back {
+padding: 0;
+overflow: hidden;
+background: linear-gradient(135deg, #2a0f46, #7a1f5c);
+transform: rotateY(180deg);
+}
+
+.credit-card.flipped .cc-front { transform: rotateY(-180deg); }
+.credit-card.flipped .cc-back { transform: rotateY(0); }
+
+.cc-top {
+display: flex;
+align-items: center;
+justify-content: space-between;
+}
+
+.cc-top b {
+font-size: 0.85rem;
+letter-spacing: 2px;
+}
+
+.cc-chip {
+width: 44px;
+height: 32px;
+border-radius: 6px;
+background: linear-gradient(135deg, #ffe27a, #e0a93a);
+}
+
+.cc-number {
+font-family: "Courier New", monospace;
+font-size: 1.3rem;
+letter-spacing: 2px;
+text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.cc-bottom {
+display: flex;
+justify-content: space-between;
+gap: 10px;
+}
+
+.cc-bottom div {
+min-width: 0;
+display: flex;
+flex-direction: column;
+}
+
+.cc-bottom small {
+font-size: 0.6rem;
+letter-spacing: 1px;
+opacity: 0.75;
+}
+
+.cc-bottom span {
+overflow: hidden;
+text-overflow: ellipsis;
+white-space: nowrap;
+font-size: 0.85rem;
+font-weight: 700;
+}
+
+.cc-stripe {
+height: 44px;
+margin-top: 26px;
+background: #0b0510;
+}
+
+.cc-cvc {
+margin: 22px 20px 0;
+padding: 10px 14px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+border-radius: 6px;
+background: #fff;
+color: #222;
+font-family: "Courier New", monospace;
+}
+
+/* Zyada 3la l CSS dyalk: panier w filtres bla JavaScript */
+
+/* ===== Panier ===== */
+.panier-check { display: none; }
+.panier-check:checked ~ .overlay { opacity: 1; pointer-events: auto; }
+.panier-check:checked ~ .drawer { transform: translateX(0); box-shadow: -20px 0 60px rgba(0, 0, 0, .35); }
+.shop .drawer { visibility: hidden; transition: transform .35s, visibility .35s; }
+.shop .panier-check:checked ~ .drawer { visibility: visible; }
+.shop .icon-btn, .shop .fermer { cursor: pointer; }
+.fermer { font-size: 1.2rem; padding: 4px 10px; }
+
+/* ===== Filtres ===== */
+.cible { position: absolute; scroll-margin-top: 80px; }
+.shop a.chip { text-decoration: none; }
+
+.shop:has(#f-fixe:target) .product:not([data-cat="fixe"]),
+.shop:has(#f-portable:target) .product:not([data-cat="portable"]),
+.shop:has(#f-clavier:target) .product:not([data-cat="clavier"]),
+.shop:has(#f-souris:target) .product:not([data-cat="souris"]),
+.shop:has(#f-ecran:target) .product:not([data-cat="ecran"]) { display: none; }
+
+/* l filtre li mkhtar */
+.shop:not(:has(.cible:target)) .chip.tout,
+.shop:has(#f-fixe:target) .chip[data-cat="fixe"],
+.shop:has(#f-portable:target) .chip[data-cat="portable"],
+.shop:has(#f-clavier:target) .chip[data-cat="clavier"],
+.shop:has(#f-souris:target) .chip[data-cat="souris"],
+.shop:has(#f-ecran:target) .chip[data-cat="ecran"] {
+  border-color: transparent;
+  background: var(--cat);
+  color: var(--cat-ink);
+}
+
+/* ===== Cartes 9ad 9ad w les infos baynin kamlin ===== */
+.shop .grid { grid-auto-rows: 1fr; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
+.shop .specs span { white-space: normal; overflow-wrap: anywhere; }
+
+/* ===== Page kamla (l CSS dyal Vite kayssghher #root) ===== */
+body { display: block; margin: 0; }
+#root { width: 100%; max-width: none; margin: 0; padding: 0; border: 0; text-align: left; }
+
+/* Taswira kamla bla ma tqte3 */
+.shop .product-media img { object-fit: contain; }
+
+/* ===== Téléphone ===== */
+@media (max-width: 700px) {
+  .topbar { padding: 10px 16px; gap: 10px; }
+  .topbar nav { display: none; }
+  .top-actions { margin-left: auto; }
+  .logo { font-size: 1.2rem; }
+  .hero { min-height: 560px; padding: 60px 16px 120px; }
+  .toolbar { padding: 48px 16px 0; }
+  .grid { padding: 20px 16px 60px; gap: 18px; }
+}
+/* =====================================================
+   ZYADA : alwan byad + 4 cartes f ster + header sgher
+   7ett had l code f LAKHER dyal l CSS dyalk
+===================================================== */
+
+/* ===== 1. Alwan byad (f jouj themes) ===== */
+.shop,
+.shop[data-theme="dark"] {
+  --paper: #ffffff;
+  --paper-2: #f7f5f8;
+  --card: #ffffff;
+  --ink: #2a1236;
+  --muted: #736380;
+  --edge: rgba(42, 18, 54, 0.12);
+  --line: rgba(42, 18, 54, 0.12);
+  --field: #faf9fb;
+  --nav-bg: rgba(255, 255, 255, 0.92);
+  --shadow-card: 0 6px 18px rgba(42, 18, 54, 0.08);
+  --shadow-lg: 0 16px 36px rgba(42, 18, 54, 0.16);
+  color-scheme: light;
+}
+
+body { background: #ffffff; }
+
+.shop::before,
+.shop[data-theme="dark"]::before { display: none; }
+
+/* ===== 2. Header (hero) sgher w fate7 ===== */
+.topbar { padding-top: 8px; padding-bottom: 8px; }
+
+.shop .hero {
+  min-height: 0;
+  padding: 36px 5vw 64px;
+  background: linear-gradient(180deg, #ffffff 0%, #fff4ea 60%, #ffe8ef 100%);
+}
+.hero::after { height: 50px; }
+.hero-sun { width: 240px; bottom: -40px; opacity: 0.3; box-shadow: none; }
+.shop .palms { fill: #e9a9bd; opacity: 0.45; }
+.palms-left { height: 80%; }
+.palms-right { height: 70%; }
+
+.hero-kicker {
+  margin-bottom: 10px;
+  padding: 4px 12px;
+  border-color: var(--edge);
+  background: #ffffff;
+  color: var(--ink);
+}
+.shop .hero h1 {
+  color: var(--ink);
+  font-size: clamp(2.2rem, 6vw, 4.2rem);
+  line-height: 1;
+  text-shadow: none;
+}
+.shop .hero h1 .hot {
+  color: transparent;
+  background-image: linear-gradient(90deg, #ff8a3d, #ff3d8b);
+  filter: none;
+}
+.hero-sub {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  text-shadow: none;
+}
+.hero-btns { margin-top: 18px; }
+.btn-primary,
+.btn-ghost { padding: 11px 24px; font-size: 0.8rem; }
+.btn-primary { background: var(--sunset); box-shadow: 0 8px 20px rgba(255, 61, 139, 0.25); }
+.btn-ghost { border-color: var(--ink); color: var(--ink); }
+.btn-ghost:hover { background: rgba(42, 18, 54, 0.06); }
+.hero-stats { margin-top: 20px; }
+.hero-stats b { color: var(--ink); font-size: 1.5rem; }
+.hero-stats span { margin-top: 2px; color: var(--muted); }
+
+.shop .toolbar { padding-top: 28px; }
+.section-head h2 { font-size: clamp(2rem, 4vw, 2.8rem); }
+
+/* ===== 3. 4 cartes f kol ster ===== */
+.shop .grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  padding-top: 20px;
+}
+
+/* ===== 4. Cartes qsar (tqriban 30-40% qell) ===== */
+.shop .product-media { aspect-ratio: auto; height: 140px; background: #ffffff; }
+.shop .product .product-media img { padding: 8px; }
+.shop .sk-img { aspect-ratio: auto; height: 140px; }
+
+.shop .product-body { padding: 10px 12px 12px; }
+.shop .cat-tag { padding: 2px 8px; font-size: 0.6rem; }
+.shop .product h2 {
+  margin-top: 6px;
+  min-height: 0;
+  font-size: 1.05rem;
+  -webkit-line-clamp: 1;
+}
+.shop .specs { margin-top: 4px; font-size: 0.76rem; line-height: 1.3; }
+.shop .specs li { padding: 3px 0; gap: 8px; }
+.shop .product-foot { padding-top: 8px; }
+.shop .price { font-size: 1.35rem; }
+.shop .product .add-btn { padding: 8px 12px; font-size: 0.7rem; }
+.shop .heart { width: 32px; height: 32px; top: 8px; right: 8px; }
+
+/* ===== 5. Ba9i l blayes li kanou ghamqin ===== */
+.shop .heart { background: #ffffff; color: var(--ink); }
+.shop .heart.on { color: var(--pink); }
+.shop .quick { background: rgba(255, 255, 255, 0.92); color: var(--ink); padding: 7px; }
+.shop .footer { background: #f7f5f8; color: var(--ink); }
+.shop .footer a { color: #c2185b; }
+.modal-wrap,
+.overlay { background: rgba(42, 18, 54, 0.35); }
+
+/* ===== 6. Tablette w téléphone ===== */
+@media (max-width: 1000px) {
+  .shop .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 760px) {
+  .shop .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 16px 12px 50px; }
+  .shop .hero { padding: 28px 16px 48px; }
+  .shop .product-media,
+  .shop .sk-img { height: 120px; }
+  .shop .product-foot { flex-wrap: wrap; }
+}
+
+@media (max-width: 460px) {
+  .shop .grid { grid-template-columns: minmax(0, 1fr); }
+  .shop .product-media,
+  .shop .sk-img { height: 160px; }
+}
+/* =====================================================
+   ZYADA : alwan byad + 4 cartes f ster + header sgher
+   7ett had l code f LAKHER dyal l CSS dyalk
+===================================================== */
+
+/* ===== 1. Alwan byad (f jouj themes) ===== */
+.shop,
+.shop[data-theme="dark"] {
+  --paper: #ffffff;
+  --paper-2: #f7f5f8;
+  --card: #ffffff;
+  --ink: #2a1236;
+  --muted: #736380;
+  --edge: rgba(42, 18, 54, 0.12);
+  --line: rgba(42, 18, 54, 0.12);
+  --field: #faf9fb;
+  --nav-bg: rgba(255, 255, 255, 0.92);
+  --shadow-card: 0 6px 18px rgba(42, 18, 54, 0.08);
+  --shadow-lg: 0 16px 36px rgba(42, 18, 54, 0.16);
+  color-scheme: light;
+}
+
+body { background: #ffffff; }
+
+.shop::before,
+.shop[data-theme="dark"]::before { display: none; }
+
+/* ===== 2. Header (hero) sgher w fate7 ===== */
+.topbar { padding-top: 8px; padding-bottom: 8px; }
+
+.shop .hero {
+  min-height: 0;
+  padding: 36px 5vw 64px;
+  background: linear-gradient(180deg, #ffffff 0%, #fff4ea 60%, #ffe8ef 100%);
+}
+.hero::after { height: 50px; }
+.hero-sun { width: 240px; bottom: -40px; opacity: 0.3; box-shadow: none; }
+.shop .palms { fill: #e9a9bd; opacity: 0.45; }
+.palms-left { height: 80%; }
+.palms-right { height: 70%; }
+
+.hero-kicker {
+  margin-bottom: 10px;
+  padding: 4px 12px;
+  border-color: var(--edge);
+  background: #ffffff;
+  color: var(--ink);
+}
+.shop .hero h1 {
+  color: var(--ink);
+  font-size: clamp(2.2rem, 6vw, 4.2rem);
+  line-height: 1;
+  text-shadow: none;
+}
+.shop .hero h1 .hot {
+  color: transparent;
+  background-image: linear-gradient(90deg, #ff8a3d, #ff3d8b);
+  filter: none;
+}
+.hero-sub {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  text-shadow: none;
+}
+.hero-btns { margin-top: 18px; }
+.btn-primary,
+.btn-ghost { padding: 11px 24px; font-size: 0.8rem; }
+.btn-primary { background: var(--sunset); box-shadow: 0 8px 20px rgba(255, 61, 139, 0.25); }
+.btn-ghost { border-color: var(--ink); color: var(--ink); }
+.btn-ghost:hover { background: rgba(42, 18, 54, 0.06); }
+.hero-stats { margin-top: 20px; }
+.hero-stats b { color: var(--ink); font-size: 1.5rem; }
+.hero-stats span { margin-top: 2px; color: var(--muted); }
+
+.shop .toolbar { padding-top: 28px; }
+.section-head h2 { font-size: clamp(2rem, 4vw, 2.8rem); }
+
+/* ===== 3. 4 cartes f kol ster ===== */
+.shop .grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  padding-top: 20px;
+}
+
+/* ===== 4. Cartes qsar (tqriban 30-40% qell) ===== */
+.shop .product-media { aspect-ratio: auto; height: 140px; background: #ffffff; }
+.shop .product .product-media img { padding: 8px; }
+.shop .sk-img { aspect-ratio: auto; height: 140px; }
+
+.shop .product-body { padding: 10px 12px 12px; }
+.shop .cat-tag { padding: 2px 8px; font-size: 0.6rem; }
+.shop .product h2 {
+  margin-top: 6px;
+  min-height: 0;
+  font-size: 1.05rem;
+  -webkit-line-clamp: 1;
+}
+.shop .specs { margin-top: 4px; font-size: 0.76rem; line-height: 1.3; }
+.shop .specs li { padding: 3px 0; gap: 8px; }
+.shop .product-foot { padding-top: 8px; }
+.shop .price { font-size: 1.35rem; }
+.shop .product .add-btn { padding: 8px 12px; font-size: 0.7rem; }
+.shop .heart { width: 32px; height: 32px; top: 8px; right: 8px; }
+
+/* ===== 5. Ba9i l blayes li kanou ghamqin ===== */
+.shop .heart { background: #ffffff; color: var(--ink); }
+.shop .heart.on { color: var(--pink); }
+.shop .quick { background: rgba(255, 255, 255, 0.92); color: var(--ink); padding: 7px; }
+.shop .footer { background: #f7f5f8; color: var(--ink); }
+.shop .footer a { color: #c2185b; }
+.modal-wrap,
+.overlay { background: rgba(42, 18, 54, 0.35); }
+
+/* ===== Header sgher bzaf (titre f ster wa7ed + boutons) ===== */
+.shop .hero { padding: 14px 16px 30px; }
+.shop .hero .hero-kicker,
+.shop .hero .hero-sub,
+.shop .hero .hero-stats { display: none; }
+.shop .hero h1 { font-size: clamp(1.5rem, 4vw, 2.5rem); line-height: 1.2; }
+.shop .hero h1 span { display: inline; margin: 0 0.12em; }
+.shop .hero-btns { margin-top: 10px; gap: 10px; }
+.shop .hero .btn-primary,
+.shop .hero .btn-ghost { padding: 7px 18px; font-size: 0.72rem; }
+.shop .hero::after { height: 16px; }
+.shop .hero-sun { width: 130px; }
+.shop .ticker { margin-top: -10px; padding: 5px 0; }
+.shop .ticker-track span { font-size: 0.85rem; }
+.shop .toolbar { padding-top: 18px; }
+
+/* ===== Tsawer 3amrin l blasa kamla ===== */
+.shop .product .product-media img {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  object-fit: fill; /* kayjbed taswira bla ma yqte3 menha */
+  transform: none;
+}
+
+/* ===== 6. Tablette w téléphone ===== */
+@media (max-width: 1000px) {
+  .shop .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 760px) {
+  .shop .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 16px 12px 50px; }
+  .shop .hero { padding: 12px 12px 26px; }
+  .shop .product-media,
+  .shop .sk-img { height: 120px; }
+  .shop .product-foot { flex-wrap: wrap; }
+}
+
+@media (max-width: 460px) {
+  .shop .grid { grid-template-columns: minmax(0, 1fr); }
+  .shop .product-media,
+  .shop .sk-img { height: 160px; }
+}

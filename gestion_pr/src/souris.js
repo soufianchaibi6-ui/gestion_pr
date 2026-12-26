@@ -13,30 +13,36 @@ export default function AjouterSouris() {
     let [nom, setnom] = useState("");
     let [description, setdescription] = useState("");
     let [price, setprice] = useState("");
+    let [type,settype]=useState("")
+    let [status,setstatus]=useState("")
+    let [photo,setphoto]=useState(null)
 
     const Ajousouris = (e) => {
         e.preventDefault();
+        const sourisData= new FormData()
+        sourisData.append("nom",nom)
+        sourisData.append("description",description)
+        sourisData.append("price",price)
+        sourisData.append("type",type)
+        sourisData.append("status",status)
+        sourisData.append("photo",photo)
 
         fetch('http://127.0.0.1:8000/api/souri', {
             method: 'POST',
-            headers: {
-                'Content-Type': "application/json",
-                'Accept': 'application/json'
-            },
-            body: JSON.stringify({
-                nom,
-                description,
-                price
-            })
+            body: sourisData
+            
         })
         .then(res => res.json())
         .then(data => {
-            console.log(data.message);
+            alert(data.message)
 
             if (data.data) {
-                setnom("");
-                setdescription("");
-                setprice("");
+                setnom("")
+                setdescription("")
+                setprice("")
+                setstatus("")
+                settype("")
+                setphoto(null)
             }
         })
         .catch(error => console.log(error));
@@ -153,8 +159,45 @@ export default function AjouterSouris() {
                                     required
                                 />
                             </div>
+                            <div className="souris-input-group souris-full">
+                                <label>Type</label>
+
+                                <input
+                                    type="text"
+                                    placeholder="type de souris"
+                                    value={type}
+                                    onChange={(e) => settype(e.target.value)}
+                                    required
+                                />
+                            </div>
+                            <div className="souris-input-group souris-full">
+                                <label>Status</label>
+
+                                <input
+                                    type="text"
+                                    placeholder="quantite de souris"
+                                    value={status}
+                                    onChange={(e) => setstatus(e.target.value)}
+                                    required
+                                />
+                            </div>
+
+                            <div className="souris-input-group souris-full">
+                                <label>Photo</label>
+
+                                <input
+                                    type="file"
+                                    placeholder="ajouter de photo de souris"
+                                    onChange={(e) => setphoto(e.target.files[0])}
+                                    required
+                                />
+                            </div>
+
 
                         </div>
+                        
+
+                        
 
                         <button type="submit" className="souris-submit-btn">
                             Ajouter la souris →

@@ -25,7 +25,7 @@ class PcsController extends Controller
             
         ]);
 
-        $photo=$request->file('photo')->store('image','public');
+        $photo=$request->file('photo')->store('pcs','public');
         $validated['photo']=$photo;
         $Pc=Pcs::create($validated);
         return response()->json([
@@ -33,5 +33,8 @@ class PcsController extends Controller
             'data'=>$Pc,
             ],201);
         
+    }
+    public function Retour(){
+        return response()->json(Pcs::all());
     }
 }

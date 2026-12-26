@@ -7,6 +7,7 @@ import Ajouter_article from './ajouterArticle';
 import AjouterSouris from './souris';
 import AjouterClavier from './clavier';
 import AjouterEcran from './ecran';
+import Home from './home';
 
 
 export default function Rout(){
@@ -22,6 +23,7 @@ export default function Rout(){
       <Route path='/Ajoutersouris' element={<AjouterSouris/>}></Route>
       <Route path='/AjouterClavier' element={<AjouterClavier/>}></Route>
       <Route path='/AjouterEcran' element={<AjouterEcran/>}></Route>
+      <Route path='/Home' element={<Home/>}></Route>
       <Route path='*' element={<Navigate to='/Login' replace/>}></Route>
     </Routes>
     </BrowserRouter>

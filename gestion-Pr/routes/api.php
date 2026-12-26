@@ -15,8 +15,18 @@ Route::get('/user', function (Request $request) {
 })->middleware('auth:sanctum');
 
 Route::post('/Admin/login',[AdminController::class, 'login']);
+
 Route::post('/ajouter' ,[PcsController::class, 'Aficher']);
+Route::get('/Retour' ,[PcsController::class, 'Retour']);
+
 Route::post('/PcPortable',[PcPortableController::class,'storPcPortable']);
+Route::get('/PcPortable' ,[PcPortableController::class, 'Retour']);
+
 Route::post('/souri',[SourisController::class , 'AfficherSouris']);
+Route::get('/souri' ,[SourisController::class, 'Retour']);
+
 Route::post('/clavier',[ClavierController::class,'AfficherClavier']);
+Route::get('/clavier' ,[ClavierController::class, 'Retour']);
+
 Route::post("/ecran",[EcranController::class,'AfficherEcran']);
+Route::get('/ecran' ,[EcranController::class, 'Retour']);

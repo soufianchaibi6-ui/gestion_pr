@@ -22,13 +22,16 @@ class PcPortableController extends Controller
         'type'=>'required',
 
         ]);
-        $photo=$request->file('photo')->store('image','public');
-        $validated['photo']=$photo;
+        $photo=$request->file('photo')->store('Pcportable','public');
+        $validation['photo']=$photo;
         $PcPortable=PcPortable::create($validation);
         return response()->json([
             'message'=>'Pc ajouter avec succes ',
             'data'=>$PcPortable,
         ],201);
 
+    }
+    public function Retour(){
+        return response()->json(PcPortable::all());
     }
 }
